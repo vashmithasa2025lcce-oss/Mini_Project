@@ -1,0 +1,275 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* PAGE BACKGROUND */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 50% 10%, #1b3558, #0b1019 65%);
+
+    font-family: 'Inter', sans-serif;
+    color: white;
+}
+
+/* CALCULATOR BODY */
+.calculator {
+    width: 350px;
+    padding: 24px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        #222b39,
+        #121821
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+/* HEADER */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.brand {
+    color: #9eafc7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 10px;
+}
+
+/* BLUE NEON DISPLAY */
+.display {
+    position: relative;
+
+    min-height: 135px;
+    padding: 20px 18px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #071426,
+        #0b1e38,
+        #102a4c
+    );
+
+    border: 1px solid rgba(56, 189, 248, 0.45);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    margin-bottom: 25px;
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 20px rgba(0, 140, 255, 0.12),
+        0 0 12px rgba(0, 140, 255, 0.15),
+        0 0 30px rgba(0, 140, 255, 0.08);
+
+    animation: neonPulse 3s ease-in-out infinite alternate;
+}
+
+/* PREVIOUS CALCULATION */
+#history {
+    color: #5f9fcf;
+    font-size: 14px;
+
+    min-height: 25px;
+    margin-bottom: 12px;
+
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+
+    width: 100%;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+/* MAIN NUMBER */
+#display {
+    color: #e0f7ff;
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    width: 100%;
+    text-align: right;
+
+    text-shadow:
+        0 0 5px #38bdf8,
+        0 0 12px rgba(56, 189, 248, 0.7),
+        0 0 25px rgba(14, 165, 233, 0.4);
+
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#display::-webkit-scrollbar {
+    display: none;
+}
+
+/* BUTTON GRID */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* ALL BUTTONS */
+button {
+    height: 62px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: #293343;
+    color: #f1f5f9;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.15s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* NUMBER BUTTON HOVER */
+button:hover {
+    background: #36465d;
+
+    box-shadow:
+        0 0 10px rgba(56, 189, 248, 0.15);
+
+    transform: translateY(-2px);
+}
+
+/* BUTTON PRESS EFFECT */
+button:active {
+    transform: scale(0.94);
+}
+
+/* FUNCTION BUTTONS */
+.function {
+    background: #3b4658;
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.function:hover {
+    background: #4a586d;
+}
+
+/* ORANGE OPERATORS */
+.operator {
+    background: #ff9f43;
+    color: white;
+    font-size: 24px;
+}
+
+.operator:hover {
+    background: #ffb15f;
+
+    box-shadow:
+        0 0 15px rgba(255, 159, 67, 0.35);
+}
+
+/* EQUAL BUTTON */
+.equals {
+    background: #22c58b;
+    color: #071a13;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.equals:hover {
+    background: #44dba8;
+
+    box-shadow:
+        0 0 15px rgba(34, 197, 139, 0.4);
+}
+
+/* ZERO BUTTON */
+button[data-number="0"] {
+    grid-column: span 1;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 22px;
+
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #718096;
+}
+
+/* NEON ANIMATION */
+@keyframes neonPulse {
+    from {
+        box-shadow:
+            inset 0 0 15px rgba(0, 140, 255, 0.08),
+            0 0 10px rgba(0, 140, 255, 0.12);
+    }
+
+    to {
+        box-shadow:
+            inset 0 0 25px rgba(0, 140, 255, 0.18),
+            0 0 18px rgba(0, 140, 255, 0.25),
+            0 0 35px rgba(0, 140, 255, 0.1);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 400px) {
+    .calculator {
+        width: 92%;
+        padding: 18px;
+    }
+
+    button {
+        height: 56px;
+    }
+
+    #display {
+        font-size: 34px;
+    }
+}
